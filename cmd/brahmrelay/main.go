@@ -11,6 +11,7 @@ import (
 	"net/http"
 	"os"
 
+	"brahmdrop/internal/netutil"
 	"brahmdrop/internal/relay"
 )
 
@@ -40,7 +41,15 @@ func main() {
 	fmt.Println("  Developed by Sandeep Kushwah")
 	fmt.Println("========================================================")
 	fmt.Printf("  Listening on TCP %s\n", addr)
-	fmt.Println("  Point devices here with:  --relay <this-server-ip>:" + fmt.Sprint(*port))
+	fmt.Println("--------------------------------------------------------")
+	fmt.Println("  In the BRAHM Drop app -> Remote -> Relay server, type")
+	fmt.Println("  ONE of these addresses:")
+	fmt.Printf("    same PC .......  127.0.0.1:%d\n", *port)
+	for _, ip := range netutil.LocalIPs() {
+		fmt.Printf("    same Wi-Fi ....  %s:%d\n", ip, *port)
+	}
+	fmt.Println("  (for the internet, use this server's public IP and")
+	fmt.Printf("   open/forward TCP port %d)\n", *port)
 	fmt.Println("========================================================")
 
 	if err := srv.ListenAndServe(addr); err != nil {
