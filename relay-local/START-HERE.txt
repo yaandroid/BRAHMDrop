@@ -1,0 +1,59 @@
+========================================================
+  BRAHM Drop Relay  —  local server
+  Brahm InnerBrain Technologies Pvt. Ltd.
+  Developed by Sandeep Kushwah
+========================================================
+
+Ye relay server aapke APNE system pe chalta hai. Iski zaroorat SIRF tab
+hai jab do device alag-alag network pe hon (internet se connect). Same
+Wi-Fi ya hotspot pe iski zaroorat nahi — wahan app bina server ke chalti hai.
+
+--------------------------------------------------------
+KAUN SI FILE CHALANI HAI
+--------------------------------------------------------
+  Windows (normal)      ->  BRAHM-Relay.exe
+  Windows (ARM laptop)  ->  BRAHM-Relay-ARM.exe
+  Mac (M1/M2/M3/M4)     ->  BRAHM-Relay-mac-apple
+  Mac (Intel)           ->  BRAHM-Relay-mac-intel
+  Linux / VPS           ->  BRAHM-Relay-linux
+
+--------------------------------------------------------
+CHALANE KA TAREEKA
+--------------------------------------------------------
+WINDOWS:
+  BRAHM-Relay.exe pe double-click karo. Ek kaali window khulegi jo
+  addresses dikhayegi. (SmartScreen warning aaye to: More info ->
+  Run anyway.) Window khuli rehne do — band karoge to server ruk jaayega.
+
+MAC:
+  Terminal kholo, aur type karo:
+      chmod +x ~/Downloads/BRAHM-Relay-mac-apple
+      ~/Downloads/BRAHM-Relay-mac-apple
+  (Pehli baar "cannot be opened" aaye to: System Settings -> Privacy &
+   Security -> neeche "Open Anyway" dabao, phir dubara chalao.)
+
+LINUX / VPS:
+      chmod +x BRAHM-Relay-linux
+      ./BRAHM-Relay-linux
+
+--------------------------------------------------------
+APP ME KYA DAALNA HAI
+--------------------------------------------------------
+Server chalu hote hi window me addresses dikhte hain. BRAHM Drop app me
+jaao -> Remote -> "Relay server" box me unme se EK address daalo:
+
+  - Usi PC pe app chala rahe ho     ->  127.0.0.1:53333
+  - Same Wi-Fi ke doosre device pe  ->  192.168.x.x:53333  (jo window dikhaye)
+  - Internet se (kahin door)        ->  is server ka PUBLIC IP:53333
+                                        (router/VPS pe TCP port 53333 khol do)
+
+Save dabao. Har device ko ek code milega (jaise ABC-123). Doosre device
+pe wahi code daalo -> connect. Bas.
+
+--------------------------------------------------------
+PORT BADALNA HO TO
+--------------------------------------------------------
+  BRAHM-Relay.exe --port 7000
+(default port 53333 hai.)
+
+========================================================
